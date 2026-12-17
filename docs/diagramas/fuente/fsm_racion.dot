@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>racion.v: calculo de gramos por dia y por comida (contador con habilitacion)</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  REPOSO [label=<<b>REPOSO</b><br/><font point-size="9">000</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  MULT [label=<<b>MULT</b><br/><font point-size="9">001</font><br/><font point-size="8.5" color="#7A2E00">inicia X*M</font>>];
+  ESP_MULT [label=<<b>ESP_MULT</b><br/><font point-size="9">010</font>>];
+  DIV1 [label=<<b>DIV1</b><br/><font point-size="9">011</font><br/><font point-size="8.5" color="#7A2E00">inicia /DV</font>>];
+  ESP_DIV1 [label=<<b>ESP_DIV1</b><br/><font point-size="9">100</font>>];
+  DIV2 [label=<<b>DIV2</b><br/><font point-size="9">101</font><br/><font point-size="8.5" color="#7A2E00">inicia /ncom</font>>];
+  ESP_DIV2 [label=<<b>ESP_DIV2</b><br/><font point-size="9">110</font>>];
+  FIN [label=<<b>FIN</b><br/><font point-size="9">111</font><br/><font point-size="8.5" color="#7A2E00">listo = 1</font>>];
+
+  REPOSO -> MULT [label="calcular"];
+  MULT -> ESP_MULT [label="siempre"];
+  ESP_MULT -> DIV1 [label="mult_listo"];
+  DIV1 -> ESP_DIV1 [label="siempre"];
+  ESP_DIV1 -> DIV2 [label="div_listo"];
+  DIV2 -> ESP_DIV2 [label="siempre"];
+  ESP_DIV2 -> FIN [label="div_listo"];
+  FIN -> REPOSO [label="siempre"];
+}

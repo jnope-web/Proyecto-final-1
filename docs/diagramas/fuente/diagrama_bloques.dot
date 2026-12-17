@@ -1,0 +1,29 @@
+
+digraph B {
+  rankdir=LR; compound=true;
+  graph [fontname="Helvetica", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.6, dpi=150,
+         label=<<b>Diagrama de bloques del comedero</b>>, labelloc=t];
+  node  [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#EAF2FB", color="#1F4E79"];
+  edge  [fontname="Helvetica", fontsize=9, color="#404040"];
+  subgraph cluster_ext_in { label="Perifericos de entrada"; style="dashed"; color="#888888"; fontsize=11;
+    TEC [label="Teclado 4x4", fillcolor="#FCE4D6"]; CEL [label="Celda de carga\n+ HX711 (3,3 V)", fillcolor="#FCE4D6"];
+    RST [label="Boton RESET", fillcolor="#FCE4D6"]; OSC [label="Oscilador\n50 MHz", fillcolor="#FCE4D6"]; }
+  subgraph cluster_fpga { label="FPGA EP4CE6  (modulo superior)"; style="rounded"; color="#1F4E79"; fontsize=12;
+    RA [label="reset_arranque"]; BT [label="base_tiempos\n10 us ... 1 s"]; RI [label="reloj_interno\nHH:MM:SS"];
+    subgraph cluster_nucleo { label="nucleo.v"; style="rounded,dashed"; color="#5B9BD5"; fontsize=11;
+      KB [label="teclado_4x4"]; UI [label="interfaz_teclado\n(menus)"]; RC [label="registros_config\n(+ valida)"];
+      RAC [label="racion\n(mult + div)"]; HOR [label="horario"]; HX [label="hx711"]; BAS [label="bascula\n(tara, K)"];
+      CTL [label="control_dispensador\n(FSM principal)", fillcolor="#FFF2CC", color="#B45F06"];
+      SG [label="servo_giro"]; PAN [label="pantalla\n+ lcd_1602"]; ZB [label="zumbador"]; BCD [label="bin_a_bcd"]; }
+  }
+  subgraph cluster_ext_out { label="Perifericos de salida"; style="dashed"; color="#888888"; fontsize=11;
+    LCD [label="LCD 16x2", fillcolor="#E2F0D9"]; SRV [label="Servo MG996R 360\n(fuente 5 V, 2 A)", fillcolor="#E2F0D9"];
+    BUZ [label="Buzzer y LED", fillcolor="#E2F0D9"]; }
+  OSC -> BT; RST -> RA; RA -> BT [style=dotted, label="rst"]; BT -> RI [label="1 s"];
+  TEC -> KB -> UI; UI -> RC [label="mascota,\nhorario"]; RC -> RAC; RAC -> CTL [label="porcion"];
+  UI -> RI [label="poner hora"]; RI -> HOR; RC -> HOR; HOR -> CTL [label="es hora"];
+  UI -> CTL [label="servir (D)"]; CEL -> HX -> BAS; UI -> BAS [label="tara,\ncalibrar"]; BAS -> CTL [label="gramos"];
+  CTL -> SG [label="abrir"]; SG -> SRV [label="PWM"];
+  BAS -> BCD; RAC -> BCD; BCD -> PAN; RI -> PAN; CTL -> PAN [label="estado"]; UI -> PAN [label="menu"]; PAN -> LCD;
+  CTL -> ZB [label="alarma"]; UI -> ZB [label="tecla"]; ZB -> BUZ;
+}

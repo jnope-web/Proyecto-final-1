@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>horario.v: es hora de comer y proxima comida (Moore)</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  REPOSO [label=<<b>REPOSO</b><br/><font point-size="9">000</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  CARGA [label=<<b>CARGA</b><br/><font point-size="9">001</font><br/><font point-size="8.5" color="#7A2E00">hora actual, k = 0</font>>];
+  MINUTOS [label=<<b>MINUTOS</b><br/><font point-size="9">010</font><br/><font point-size="8.5" color="#7A2E00">comida k en min</font>>];
+  FALTA [label=<<b>FALTA</b><br/><font point-size="9">011</font><br/><font point-size="8.5" color="#7A2E00">min que faltan</font>>];
+  COMPARA [label=<<b>COMPARA</b><br/><font point-size="9">100</font><br/><font point-size="8.5" color="#7A2E00">guarda la menor</font>>];
+  FIN [label=<<b>FIN</b><br/><font point-size="9">101</font><br/><font point-size="8.5" color="#7A2E00">es_hora, proxima</font>>];
+
+  REPOSO -> CARGA [label="iniciar (cada 1 s)"];
+  CARGA -> MINUTOS [label="siempre"];
+  MINUTOS -> FALTA [label="siempre"];
+  FALTA -> COMPARA [label="siempre"];
+  COMPARA -> MINUTOS [label="no es la ultima\n(k + 1)"];
+  COMPARA -> FIN [label="era la ultima"];
+  FIN -> REPOSO [label="siempre"];
+}

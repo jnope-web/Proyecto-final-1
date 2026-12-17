@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>teclado_4x4.v: barrido y antirrebote (Moore)</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  BARRE [label=<<b>BARRE</b><br/><font point-size="9">00</font><br/><font point-size="8.5" color="#7A2E00">recorre columnas</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  CARGA [label=<<b>CARGA</b><br/><font point-size="9">01</font><br/><font point-size="8.5" color="#7A2E00">guarda el codigo</font>>];
+  AVISA [label=<<b>AVISA</b><br/><font point-size="9">10</font><br/><font point-size="8.5" color="#7A2E00">tecla_lista = 1</font>>];
+  SUELTA [label=<<b>SUELTA</b><br/><font point-size="9">11</font><br/><font point-size="8.5" color="#7A2E00">espera soltar</font>>];
+
+  BARRE -> CARGA [label="C: misma tecla en\n5 barridos (~20 ms)"];
+  CARGA -> AVISA [label="siempre"];
+  AVISA -> SUELTA [label="siempre"];
+  SUELTA -> BARRE [label="L: 5 barridos\nsin tecla"];
+  BARRE -> BARRE [label="~C"];
+  SUELTA -> SUELTA [label="~L"];
+}

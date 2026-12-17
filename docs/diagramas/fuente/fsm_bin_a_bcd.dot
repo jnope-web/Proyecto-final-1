@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>bin_a_bcd.v: desplazar y sumar 3</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  CARGA [label=<<b>CARGA</b><br/><font point-size="9">00</font><br/><font point-size="8.5" color="#7A2E00">toma el numero</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  DESPLAZA [label=<<b>DESPLAZA</b><br/><font point-size="9">01</font><br/><font point-size="8.5" color="#7A2E00">suma 3 y corre</font>>];
+  ENTREGA [label=<<b>ENTREGA</b><br/><font point-size="9">10</font><br/><font point-size="8.5" color="#7A2E00">bcd = resultado</font>>];
+
+  CARGA -> DESPLAZA [label="siempre"];
+  DESPLAZA -> DESPLAZA [label="~U"];
+  DESPLAZA -> ENTREGA [label="U (16 corrimientos)"];
+  ENTREGA -> CARGA [label="siempre"];
+}

@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>hx711.v: lectura serie de 24 bits (Moore)</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  ESPERA [label=<<b>ESPERA</b><br/><font point-size="9">000</font><br/><font point-size="8.5" color="#7A2E00">SCK = 0</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  ALTO [label=<<b>ALTO</b><br/><font point-size="9">001</font><br/><font point-size="8.5" color="#7A2E00">SCK = 1</font>>];
+  BAJO [label=<<b>BAJO</b><br/><font point-size="9">010</font><br/><font point-size="8.5" color="#7A2E00">SCK = 0, lee bit</font>>];
+  FIN [label=<<b>FIN</b><br/><font point-size="9">011</font><br/><font point-size="8.5" color="#7A2E00">listo = 1</font>>];
+  PAUSA [label=<<b>PAUSA</b><br/><font point-size="9">100</font><br/><font point-size="8.5" color="#7A2E00">descanso 1 ms</font>>];
+
+  ESPERA -> ALTO [label="DOUT = 0\n(hay medida)"];
+  ALTO -> BAJO [label="10 us"];
+  BAJO -> ALTO [label="faltan pulsos"];
+  BAJO -> FIN [label="van 25 pulsos"];
+  FIN -> PAUSA [label="siempre"];
+  PAUSA -> ESPERA [label="paso 1 ms"];
+}

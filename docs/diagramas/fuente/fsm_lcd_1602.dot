@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>lcd_1602.v: envio en modo de 4 bits (Moore)</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  ARRANQUE [label=<<b>ARRANQUE</b><br/><font point-size="9">000</font><br/><font point-size="8.5" color="#7A2E00">espera 50 ms</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  CARGA [label=<<b>CARGA</b><br/><font point-size="9">001</font><br/><font point-size="8.5" color="#7A2E00">toma el byte</font>>];
+  PONE [label=<<b>PONE</b><br/><font point-size="9">010</font><br/><font point-size="8.5" color="#7A2E00">RS y D7..D4</font>>];
+  E_ALTO [label=<<b>E_ALTO</b><br/><font point-size="9">011</font><br/><font point-size="8.5" color="#7A2E00">E = 1</font>>];
+  E_BAJO [label=<<b>E_BAJO</b><br/><font point-size="9">100</font><br/><font point-size="8.5" color="#7A2E00">E = 0, espera</font>>];
+
+  ARRANQUE -> CARGA [label="pasaron 50 ms"];
+  CARGA -> PONE [label="100 us"];
+  PONE -> E_ALTO [label="100 us"];
+  E_ALTO -> E_BAJO [label="100 us"];
+  E_BAJO -> PONE [label="falta la\nmitad baja"];
+  E_BAJO -> CARGA [label="byte completo\n(paso + 1)"];
+}

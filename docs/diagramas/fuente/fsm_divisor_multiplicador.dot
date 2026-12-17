@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>divisor.v y multiplicador.v:   S1' = S0.U    S0' = ~S1.~S0.I + S0.~U</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  REPOSO [label=<<b>REPOSO</b><br/><font point-size="9">00</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  OPERA [label=<<b>OPERA</b><br/><font point-size="9">01</font><br/><font point-size="8.5" color="#7A2E00">un bit por ciclo</font>>];
+  FIN [label=<<b>FIN</b><br/><font point-size="9">10</font><br/><font point-size="8.5" color="#7A2E00">listo = 1</font>>];
+
+  REPOSO -> OPERA [label="I (inicio)"];
+  OPERA -> OPERA [label="~U"];
+  OPERA -> FIN [label="U (ultimo bit)"];
+  FIN -> REPOSO [label="siempre"];
+  REPOSO -> REPOSO [label="~I"];
+}

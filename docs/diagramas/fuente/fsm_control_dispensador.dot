@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=LR;
+  label=<<b>control_dispensador.v: maquina de estados principal (Moore)</b>>;
+
+  graph [fontname="Helvetica", fontsize=13, labelloc=t, pad=0.3, nodesep=0.55, ranksep=0.7, dpi=150];
+  node  [fontname="Helvetica", fontsize=11, shape=circle, style=filled, fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.4, fixedsize=false];
+  edge  [fontname="Helvetica", fontsize=9.5, color="#404040", arrowsize=0.8];
+  REPOSO [label=<<b>REPOSO</b><br/><font point-size="9">000</font><br/><font point-size="8.5" color="#7A2E00">compuerta cerrada</font>>, fillcolor="#FFF2CC", color="#B45F06"];
+  MEDIR [label=<<b>MEDIR</b><br/><font point-size="9">001</font><br/><font point-size="8.5" color="#7A2E00">compuerta cerrada</font>>];
+  ABRIR [label=<<b>ABRIR</b><br/><font point-size="9">010</font><br/><font point-size="8.5" color="#7A2E00">abrir = 1</font>>];
+  LLENANDO [label=<<b>LLENANDO</b><br/><font point-size="9">011</font><br/><font point-size="8.5" color="#7A2E00">abrir = 1</font>>];
+  ASENTAR [label=<<b>ASENTAR</b><br/><font point-size="9">100</font><br/><font point-size="8.5" color="#7A2E00">compuerta cerrada</font>>];
+  VERIFICAR [label=<<b>VERIFICAR</b><br/><font point-size="9">101</font><br/><font point-size="8.5" color="#7A2E00">compuerta cerrada</font>>];
+  FIN [label=<<b>FIN</b><br/><font point-size="9">110</font><br/><font point-size="8.5" color="#7A2E00">anota resultado</font>>];
+
+  REPOSO -> MEDIR [label="pedido\n(comida o tecla D)"];
+  MEDIR -> ABRIR [label="4 medidas y\nhay que servir"];
+  MEDIR -> FIN [label="falta plato o ya servido (2/6)\no 3 s sin medidas (5)"];
+  ABRIR -> LLENANDO [label="siempre"];
+  LLENANDO -> ASENTAR [label="peso + ANTICIPO >= meta\no 30 s abierta"];
+  LLENANDO -> FIN [label="9,3 s sin subir el peso (3)\no 1 s sin medidas (5)"];
+  ASENTAR -> VERIFICAR [label="paso 2,8 s"];
+  VERIFICAR -> FIN [label="peso en tolerancia (1)\no 2 reintentos (4)"];
+  VERIFICAR -> ABRIR [label="falta comida:\nreintenta", style=dashed];
+  FIN -> REPOSO [label="siempre"];
+  REPOSO -> REPOSO [label="sin pedido"];
+  LLENANDO -> LLENANDO [label="vigila el peso"];
+}
