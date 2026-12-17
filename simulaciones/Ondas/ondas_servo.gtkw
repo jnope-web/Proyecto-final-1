@@ -1,0 +1,23 @@
+[dumpfile] "ondas_servo.vcd"
+[timestart] 0
+[size] 1600 900
+[pos] 0 0
+[sst_width] 1
+[signals_width] 250
+[sst_expanded] 0
+@28
+tb_servo.abrir
+@2024
+^1 filtros/estados_servo.txt
+tb_servo.dut.estado[1:0]
+@28
+tb_servo.girando
+@8024
+tb_servo.dut.resta[11:0]
+@20000
+-
+-
+@28
+tb_servo.pwm
+@24
+tb_servo.ancho_pulso_us[15:0]

@@ -1,0 +1,26 @@
+[dumpfile] "ondas_lcd.vcd"
+[timestart] 0
+[size] 1600 900
+[pos] 0 0
+[sst_width] 1
+[signals_width] 250
+[sst_expanded] 0
+@2024
+^1 filtros/estados_lcd.txt
+tb_lcd.dut.estado[2:0]
+@24
+tb_lcd.dut.paso[5:0]
+@28
+tb_lcd.lcd_rs
+@28
+tb_lcd.lcd_e
+@22
+tb_lcd.lcd_d[3:0]
+@22
+tb_lcd.dut.byte_r[7:0]
+@28
+tb_lcd.fila
+@24
+tb_lcd.col[3:0]
+@820
+tb_lcd.caracter[7:0]

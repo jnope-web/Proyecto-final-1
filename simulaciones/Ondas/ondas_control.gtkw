@@ -1,0 +1,46 @@
+[dumpfile] "ondas_control.vcd"
+[timestart] 0
+[size] 1600 900
+[pos] 0 0
+[sst_width] 1
+[signals_width] 250
+[sst_expanded] 0
+@200
+-Pedidos
+@28
+tb_control.pedir_manual
+@28
+tb_control.pedir_auto
+@28
+tb_control.tolva_llena
+@200
+-Maquina de estados
+@2024
+^1 filtros/estados_control.txt
+tb_control.estado[2:0]
+@28
+tb_control.servo_abrir
+@8024
+tb_control.apertura_ms[10:0]
+@20000
+-
+-
+@200
+-Bascula
+@8024
+tb_control.gramos[13:0]
+@20000
+-
+-
+-
+@24
+tb_control.gramos[13:0]
+@24
+tb_control.meta[14:0]
+@200
+-Resultado
+@28
+tb_control.fin
+@2024
+^1 filtros/resultados.txt
+tb_control.resultado[2:0]

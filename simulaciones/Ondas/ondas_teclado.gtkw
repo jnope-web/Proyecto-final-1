@@ -1,0 +1,22 @@
+[dumpfile] "ondas_teclado.vcd"
+[timestart] 0
+[size] 1600 900
+[pos] 0 0
+[sst_width] 1
+[signals_width] 250
+[sst_expanded] 0
+@28
+tb_teclado.oprimida
+@28
+tb_teclado.col[3:0]
+@28
+tb_teclado.fila[3:0]
+@2024
+^1 filtros/estados_teclado.txt
+tb_teclado.dut.estado[1:0]
+@24
+tb_teclado.dut.repetidas[2:0]
+@24
+tb_teclado.tecla[3:0]
+@28
+tb_teclado.tecla_lista

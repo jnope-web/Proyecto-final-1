@@ -1,0 +1,22 @@
+[dumpfile] "ondas_bascula.vcd"
+[timestart] 0
+[size] 1600 900
+[pos] 0 0
+[sst_width] 1
+[signals_width] 250
+[sst_expanded] 0
+@28
+tb_bascula.dout
+@28
+tb_bascula.sck
+@2024
+^1 filtros/estados_hx711.txt
+tb_bascula.hx.estado[2:0]
+@24
+tb_bascula.hx.pulsos[4:0]
+@22
+tb_bascula.dato[23:0]
+@420
+tb_bascula.dato[23:0]
+@28
+tb_bascula.listo
