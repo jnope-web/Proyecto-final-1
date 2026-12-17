@@ -1,0 +1,46 @@
+=== COMEDERO (teclado + pantalla + bascula + servo) ===
+1. Arranque
+          |--:--:-- P=0000g|  |GAT 0016g >06:00|
+   ok   sin hora puesta muestra --:--:--
+   ok   tara automatica: P=0000g
+   ok   valores iniciales: gato, 16 g por comida, primera 06:00
+2. Calibrar con un peso patron de 500 g (celda al reves)
+   ok   sin calibrar, la celda al reves marca 0
+          |--:--:-- P=0500g|  |GAT 0016g >06:00|
+   ok   calibrada: marca 500 g
+   ok   sin peso: 0 g
+3. Poner la hora 05:59 y esperar la comida automatica de las 06:00
+          |05:59:02 P=0000g|  |GAT 0016g >06:00|
+   ok   reloj en 05:59
+          |06:00:12 P=0019g|  |GAT 0016g >12:00|
+   ok   a las 06:00 abrio la compuerta sola
+   ok   quedaron entre 13 y 24 g (porcion 16 g)
+   ok   proxima comida 12:00
+   peso real en el plato: 19.8 g
+4. Mascota con el teclado: perro de 12,0 kg, 360 kcal
+          |06:00:16 P=0019g|  |PER 0047g >12:00|
+   ok   perro guardado: 47 g por comida (4 comidas)
+5. Servir ahora con D
+          |06:00:32 P=0067g|  |PER 0047g >12:00|
+   ok   D sirvio unos 47 g mas
+   el plato subio 47.4 g
+6. Horario con el teclado: 07:00, cada 12 h, 2 comidas
+          |06:00:36 P=0067g|  |PER 0095g >07:00|
+   ok   95 g por comida, proxima 07:00
+7. Modo demo: comidas cada minuto
+          |07:00:03 P=0000g|  |PER 0063g >07:01|
+   ok   horario 07:01 guardado y modo demo encendido
+          |07:01:18 P=0065g|  |PER 0063g >07:02|
+   ok   en modo demo sirvio a las 07:01
+          |07:02:18 P=0065g|  |PER 0063g >07:03|
+   ok   y otra vez a las 07:02 (cada 1 minuto)
+7b. Comida automatica con el plato lleno: no debe abrir
+   ok   a las 07:03 avisa PLATO YA SERVIDO y no abre
+8. Tolva vacia: debe cerrar y avisar
+          |07:03:30 P=0000g|  |TOLVA VACIA (#) |
+   ok   TOLVA VACIA y compuerta cerrada
+   ok   la alarma suena
+   ok   a los 5 s la alarma ya no suena pero el aviso sigue
+          |07:03:38 P=0000g|  |PER 0063g >07:01|
+   ok   # borra el aviso
+RESULTADO: 21 comprobaciones, TODAS CORRECTAS

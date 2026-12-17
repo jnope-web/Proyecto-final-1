@@ -1,0 +1,103 @@
+# Nuestro proyecto de Quartus Prime Lite para la tarjeta Waveshare CoreEP4CE6 + DVK601
+# (FPGA Cyclone IV E EP4CE6E22C8N, reloj de 50 MHz)
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY comedero_final
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+
+# ---- Archivos de codigo ----
+set_global_assignment -name VERILOG_FILE ajuste_bcd.v
+set_global_assignment -name VERILOG_FILE bascula.v
+set_global_assignment -name VERILOG_FILE base_tiempos.v
+set_global_assignment -name VERILOG_FILE bcd_a_bin.v
+set_global_assignment -name VERILOG_FILE bin_a_bcd.v
+set_global_assignment -name VERILOG_FILE bin_a_bcd2.v
+set_global_assignment -name VERILOG_FILE control_dispensador.v
+set_global_assignment -name VERILOG_FILE divisor.v
+set_global_assignment -name VERILOG_FILE horario.v
+set_global_assignment -name VERILOG_FILE hx711.v
+set_global_assignment -name VERILOG_FILE interfaz_teclado.v
+set_global_assignment -name VERILOG_FILE lcd_1602.v
+set_global_assignment -name VERILOG_FILE multiplicador.v
+set_global_assignment -name VERILOG_FILE nucleo.v
+set_global_assignment -name VERILOG_FILE pantalla.v
+set_global_assignment -name VERILOG_FILE racion.v
+set_global_assignment -name VERILOG_FILE registros_config.v
+set_global_assignment -name VERILOG_FILE reset_arranque.v
+set_global_assignment -name VERILOG_FILE servo_giro.v
+set_global_assignment -name VERILOG_FILE teclado_4x4.v
+set_global_assignment -name VERILOG_FILE valida_hora.v
+set_global_assignment -name VERILOG_FILE zumbador.v
+set_global_assignment -name VERILOG_FILE contador_modulo.v
+set_global_assignment -name VERILOG_FILE reloj_interno.v
+set_global_assignment -name VERILOG_FILE comedero_final.v
+set_global_assignment -name SDC_FILE comedero_final.sdc
+
+# ---- Opciones electricas ----
+# Ponemos todos los pines a 3,3 V
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+# Los pines que no usamos los dejamos como entradas sin conectar (no molestan a nada)
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+
+# ---- Asignacion de pines ----
+# reloj de 50 MHz de la tarjeta
+set_location_assignment PIN_23 -to clk_50m
+# boton RESET de la tarjeta
+set_location_assignment PIN_125 -to boton_reset_n
+# LCD pin 4 (RS)   - conector izquierdo n.1
+set_location_assignment PIN_59 -to lcd_rs
+# LCD pin 6 (E)    - conector izquierdo n.2
+set_location_assignment PIN_60 -to lcd_e
+# LCD pin 11 (D4)  - conector izquierdo n.3
+set_location_assignment PIN_64 -to lcd_d[0]
+# LCD pin 12 (D5)  - conector izquierdo n.4
+set_location_assignment PIN_65 -to lcd_d[1]
+# LCD pin 13 (D6)  - conector izquierdo n.5
+set_location_assignment PIN_66 -to lcd_d[2]
+# LCD pin 14 (D7)  - conector izquierdo n.6
+set_location_assignment PIN_67 -to lcd_d[3]
+# HX711 DT         - conector izquierdo n.9
+set_location_assignment PIN_70 -to hx_dout
+# HX711 SCK        - conector izquierdo n.10
+set_location_assignment PIN_71 -to hx_sck
+# servo MG996R, cable de senal (con 1 k) - conector izquierdo n.19
+set_location_assignment PIN_84 -to servo
+# teclado pin 1    - conector derecho n.1
+set_location_assignment PIN_58 -to tec_fila[0]
+# teclado pin 2    - conector derecho n.2
+set_location_assignment PIN_55 -to tec_fila[1]
+# teclado pin 3    - conector derecho n.3
+set_location_assignment PIN_54 -to tec_fila[2]
+# teclado pin 4    - conector derecho n.4
+set_location_assignment PIN_53 -to tec_fila[3]
+# teclado pin 5    - conector derecho n.5
+set_location_assignment PIN_52 -to tec_col[0]
+# teclado pin 6    - conector derecho n.6
+set_location_assignment PIN_51 -to tec_col[1]
+# teclado pin 7    - conector derecho n.7
+set_location_assignment PIN_50 -to tec_col[2]
+# teclado pin 8    - conector derecho n.8
+set_location_assignment PIN_49 -to tec_col[3]
+# buzzer del DVK601 (jumper Buzzer JMP puesto)
+set_location_assignment PIN_1 -to zumbador_n
+# LED L1 de la tarjeta
+set_location_assignment PIN_3 -to led[0]
+# LED L2
+set_location_assignment PIN_7 -to led[1]
+# LED L3
+set_location_assignment PIN_10 -to led[2]
+# LED L4
+set_location_assignment PIN_11 -to led[3]
+
+# ---- Resistencias internas hacia 3,3 V (pull-up) ----
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_fila[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_fila[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_fila[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_fila[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_col[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_col[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_col[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to tec_col[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hx_dout
